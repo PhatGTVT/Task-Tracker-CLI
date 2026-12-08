@@ -26,3 +26,4 @@ task-cli list in-progress
 task-cli list done
 ```
 thêm dòng 28 này ở nhánh b để làm xung đột với nhánh a cũng thêm dòng 28
+dòng 28 này thêm vào để test conflict A

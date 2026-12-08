@@ -1,9 +1,19 @@
 #!/usr/bin/env node
-import { addTask, listTasks } from "./commands.js";
+import {
+	addTask,
+	deleteTask,
+	listTasks,
+	markTaskStatus,
+	updateTask,
+} from "./commands.js";
 
 function printHelp(): void {
 	console.log("Usage:");
 	console.log('  task-cli add "<description>"');
+	console.log('  task-cli update <id> "<description>"');
+	console.log("  task-cli delete <id>");
+	console.log("  task-cli mark-in-progress <id>");
+	console.log("  task-cli mark-done <id>");
 	console.log("  task-cli list [todo|in-progress|done]");
 }
 
@@ -13,6 +23,18 @@ function main(): void {
 	switch (command) {
 		case "add":
 			addTask(args[0]);
+			break;
+		case "update":
+			updateTask(args[0], args[1]);
+			break;
+		case "delete":
+			deleteTask(args[0]);
+			break;
+		case "mark-in-progress":
+			markTaskStatus(args[0], "in-progress");
+			break;
+		case "mark-done":
+			markTaskStatus(args[0], "done");
 			break;
 		case "list":
 			listTasks(args[0]);

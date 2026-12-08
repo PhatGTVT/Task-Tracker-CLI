@@ -38,7 +38,7 @@ export function loadTasks(filePath: string = TASKS_FILE_PATH): Task[] {
 	if (raw === "") {
 		return [];
 	}
-// Ép kiểu sang unknown và kiểm tra từng trường bằng type guard để tránh any ngầm từ JSON.parse
+	// Ép kiểu sang unknown và kiểm tra từng trường bằng type guard để tránh any ngầm từ JSON.parse
 	const parsed: unknown = JSON.parse(raw);
 	if (!Array.isArray(parsed)) {
 		throw new Error("Invalid tasks.json format: expected an array.");
